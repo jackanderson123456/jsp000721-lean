@@ -17,3 +17,13 @@ import RichBasis
 #print axioms RichBasis.erdos_870
 #print axioms RichBasis.distinct_version
 #print axioms RichBasis.exact_version
+#print axioms RichBasis.Thinning.Dense.pattern
+#print axioms RichBasis.Thinning.Deletion.blocked_bound
+#print axioms RichBasis.Thinning.Deletion.lost_bound
+#print axioms RichBasis.Thinning.Deletion.threshold
+#print axioms RichBasis.simultaneous_deletion
+#print axioms RichBasis.critical_family
+#print axioms RichBasis.critical
+#print axioms RichBasis.critical_distinct
+#print axioms RichBasis.Robust.dips
+#print axioms RichBasis.sharp_cofinite

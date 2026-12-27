@@ -14,7 +14,7 @@ Let $h\ge 3$ be an integer. Write $r_h^*(A,n)$ for the number of **sets of $h$ d
 
 The set may depend on $h$ and $f$. The starting point may also depend on $B$ and $c$. In particular, take $f(n)=\log n$ for $n\ge 1$. One set defeats every proposed logarithmic constant, even if we use the smaller count $r_h^*$ in the hypothesis. The result concerns total counts. Different representations may have a common summand.
 
-We prove the following integer version. Put $k=h-2\ge 1$. Given **any** $g\colon\mathbb N\to\mathbb N$ tending to infinity, the set can be chosen to satisfy
+The [converse and sharpness proof](ENDPOINT.md) shows that $n^{h-2}$ is the critical power for property 2. We prove the following integer version of the construction. Put $k=h-2\ge 1$. Given **any** $g\colon\mathbb N\to\mathbb N$ tending to infinity, the set can be chosen to satisfy
 
 $$
 n^k\le g(n)\,r_{k+2}^*(B,n)
