@@ -41,8 +41,9 @@ structure Rapid (m : ℕ) (a b e : ℝ) (R Z : ℕ) (g : ℕ → Label m) where
   realize : ∀ (t : ℕ → ℝ) (i : ℕ), ∃ θ, a ≤ θ ∧ θ ≤ b ∧
     ∀ j ≤ i, Near (turn m) (wave θ (val j)) (t j) e
 
-theorem rapid_exists (hm : 2 ≤ m) (ab : a < b) (he : 0 < e)
-    (R Z : ℕ) (g : ℕ → Label m) : Nonempty (Rapid m a b e R Z g) := by
+theorem rapid_with_bound (hm : 2 ≤ m) (ab : a < b) (he : 0 < e)
+    (R Z : ℕ) (g : ℕ → Label m) :
+    ∃ t : Rapid m a b e R Z g, ∃ D : ℕ, 2 ≤ D ∧ ∀ j, t.val j ≤ D^(j+1) := by
   obtain ⟨Y,hY⟩ := exists_nat_gt ((turn m+e)/(b-a))
   obtain ⟨K,hK⟩ := exists_nat_gt ((turn m+e)/e)
   let x : ℕ → ℕ := Nat.rec (point (g 0) (Z+Y) 0)
@@ -58,7 +59,22 @@ theorem rapid_exists (hm : 2 ≤ m) (ab : a < b) (he : 0 < e)
   have big (j) : Z < x j := by have := inc.monotone (Nat.zero_le j); omega
   have gap (i j) (h : i < j) : (R+K+1)*x i < x j :=
     (step i).trans_le (inc.monotone h)
-  refine ⟨⟨x,?_,big,?_,inc,?_⟩⟩
+  let D := x 0 + (R+K+1) + period m + 2
+  have pb : 2 ≤ D := by unfold D; omega
+  have upper (j : ℕ) : x j ≤ D^(j+1) := by
+    induction j with
+    | zero => rw [zero_add,pow_one]; unfold D; omega
+    | succ j ih =>
+      have lo : 1 ≤ x j := by have := big j; omega
+      have t : x (j+1) ≤ (R+K+1)*x j + period m := (point_first _ _).2
+      have u : period m ≤ period m * x j := Nat.le_mul_of_pos_right _ lo
+      rw [pow_succ]
+      apply t.trans
+      calc
+        _ ≤ (R+K+1+period m)*x j := by rw [Nat.add_mul (R+K+1) (period m)]; omega
+        _ ≤ D * D^(j+1) := Nat.mul_le_mul (by unfold D; omega) ih
+        _ = _ := Nat.mul_comm _ _
+  refine ⟨⟨x,?_,big,?_,inc,?_⟩,D,pb,upper⟩
   · rintro (_|j) <;> exact point_tag _ _ _
   · intro i j h
     exact (Nat.mul_le_mul_right _ (by omega)).trans_lt (gap i j h)
@@ -97,6 +113,11 @@ theorem rapid_exists (hm : 2 ≤ m) (ab : a < b) (he : 0 < e)
   have cd := pos_of_mul_pos_left (he.trans_le w) (Nat.cast_nonneg _)
   have le := (sub_pos.mp cd).le
   exact ⟨c,l,le.trans u,r c le_rfl le⟩
+
+theorem rapid_exists (hm : 2 ≤ m) (ab : a < b) (he : 0 < e)
+    (R Z : ℕ) (g : ℕ → Label m) : Nonempty (Rapid m a b e R Z g) := by
+  obtain ⟨t,_⟩ := rapid_with_bound hm ab he R Z g
+  exact ⟨t⟩
 
 end
 end RichBasis.Wide
