@@ -17,7 +17,7 @@ variable {m : ℕ}
 abbrev Special (m : ℕ) := Key m ⊕ Bit m
 abbrev Row (m : ℕ) := Fin m ⊕ Special m
 
-def pinKey (m : ℕ) : Key m := ((1,1),fun _ => 1)
+def pinKey (m : ℕ) : Key m := ((1,3),fun _ => 1)
 def padKey (m : ℕ) : Key m := ((0,0),fun _ => 0)
 
 def guard (c : Fin m → Color m) (r : Fin (m+1)) : Key m :=
@@ -26,7 +26,7 @@ def guard (c : Fin m → Color m) (r : Fin (m+1)) : Key m :=
 theorem guard_inj (c : Fin m → Color m) : Function.Injective (guard c) := by
   intro i l e
   have h := congrArg (fun u : Key m => u.1.1) e
-  change ((i.val+2:ℕ) : ZMod (m+4)) = ((l.val+2:ℕ) : ZMod (m+4)) at h
+  change ((i.val+2:ℕ) : ZMod (4*m+8)) = ((l.val+2:ℕ) : ZMod (4*m+8)) at h
   apply Fin.ext
   have t := congrArg ZMod.val h
   rw [ZMod.val_natCast_of_lt (by omega), ZMod.val_natCast_of_lt (by omega)] at t
@@ -55,11 +55,17 @@ private theorem nz {n : ℕ} (h : 1 < n) : (1 : ZMod n) ≠ 0 := by
 
 theorem pin_ne_pad (m : ℕ) : pinKey m ≠ padKey m := by
   intro e
-  exact nz (n := m+4) (by omega) (congrArg (fun u : Key m => u.1.1) e)
+  exact nz (n := 4*m+8) (by omega) (congrArg (fun u : Key m => u.1.1) e)
 
 def Alone (u : Key m) : Prop := u.1.1 ≠ 0 ∧ u.1.2 ≠ 0
 
-theorem alone_pin (m : ℕ) : Alone (pinKey m) := ⟨nz (by omega),nz (by omega)⟩
+theorem alone_pin (m : ℕ) : Alone (pinKey m) := by
+  refine ⟨nz (by omega),?_⟩
+  have h : (pinKey m).1.2.val = 3 :=
+    ZMod.val_natCast_of_lt (n := 4*m+9) (a := 3) (by omega)
+  intro e
+  rw [e,ZMod.val_zero] at h
+  omega
 
 theorem alone_guard (c : Fin m → Color m) (r : Fin (m+1)) :
     Alone (guard c r) := ⟨(guard_first c r).1,nz (by omega)⟩

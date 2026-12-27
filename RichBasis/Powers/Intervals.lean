@@ -15,7 +15,7 @@ variable {m : ℕ}
 variable {i n x : ℕ}
 
 theorem order_tick (m i : ℕ) : m ≤ tick m i := by
-  have u : m+4 ∣ period m :=
+  have u : 4*m+8 ∣ period m :=
     dvd_prod_of_mem modulus (mem_univ (.inl false : Site m))
   have h := Nat.le_of_dvd (period_pos m) u
   exact le_trans (by omega) (period_tick m i)

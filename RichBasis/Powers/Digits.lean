@@ -23,7 +23,7 @@ noncomputable section
 variable {m : ℕ}
 
 abbrev Color (m : ℕ) := Fin (m+4)
-abbrev Marker (m : ℕ) := ZMod (m+4) × ZMod (m+5)
+abbrev Marker (m : ℕ) := ZMod (4*m+8) × ZMod (4*m+9)
 abbrev Key (m : ℕ) := Marker m × (Fin m → Color m)
 abbrev Bit (m : ℕ) := Key m × Fin (m+1)
 abbrev Cell (m : ℕ) := Fin m × (Color m ⊕ Bit m)
@@ -49,11 +49,11 @@ private theorem seqPrime_mono : StrictMono seqPrime :=
 
 /-- A separate large prime for each digit. -/
 def prime (a : Cell m) : ℕ :=
-  seqPrime (m + 7 + (Fintype.equivFin (Cell m) a).val)
+  seqPrime (4*m + 11 + (Fintype.equivFin (Cell m) a).val)
 
 theorem prime_prime (a : Cell m) : (prime a).Prime := seqPrime_prime _
 
-theorem prime_large (a : Cell m) : m+6 < prime a := by
+theorem prime_large (a : Cell m) : 4*m+10 < prime a := by
   unfold prime
   exact lt_of_lt_of_le (by simp only [id_eq]; omega) (seqPrime_mono.id_le _)
 
@@ -70,15 +70,15 @@ abbrev Label (m : ℕ) :=
   Marker m × ((j : Fin m) → Coarse j) × ((j : Fin m) → Phase j)
 
 def modulus : Site m → ℕ
-  | .inl false => m+4
-  | .inl true => m+5
+  | .inl false => 4*m+8
+  | .inl true => 4*m+9
   | .inr a => prime a
 
 theorem modulus_pos (s : Site m) : 0 < modulus s := by
   rcases s with ((_|_)|a)
-  · change 0 < m+4
+  · change 0 < 4*m+8
     omega
-  · change 0 < m+5
+  · change 0 < 4*m+9
     omega
   · exact (prime_prime a).pos
 
@@ -138,7 +138,7 @@ private theorem separated (i : Bool) (a : Cell m) :
     (by cases i <;> simp [modulus] <;> have := prime_large a <;> omega)
 
 theorem coprime {s t : Site m} (h : s ≠ t) : (modulus s).Coprime (modulus t) := by
-  have near : (m+4).Coprime (m+5) :=
+  have near : (4*m+8).Coprime (4*m+9) :=
     Nat.coprime_self_add_right.mpr (Nat.coprime_one_right _)
   rcases s with i|a <;> rcases t with j|b
   · cases i <;> cases j

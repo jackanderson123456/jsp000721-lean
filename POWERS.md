@@ -31,13 +31,13 @@ $$
 \alpha>h-2.
 $$
 
-Indeed, [Theorem 5](THRESHOLD.md) proves sufficiency with $\varepsilon=\alpha-(h-2)$. For $\alpha\le h-2$, use Theorem 7 with $c=c_h$ and $R_h\ge r_h^*$. The quantifier on $c$ matters. The counterexample leaves open what can be guaranteed by requiring a larger coefficient at the critical power.
+Indeed, [Theorem 5](THRESHOLD.md) proves sufficiency with $\varepsilon=\alpha-(h-2)$. For $\alpha\le h-2$, use Theorem 7 with $c=c_h$ and $R_h\ge r_h^*$. The quantifier on $c$ matters. Theorem 7 supplies one coefficient per order. [Theorem 9](COEFFICIENT.md) gives another construction handling every prescribed coefficient, however large. The marker moduli and the pin marker below have been adjusted so both constructions can use the same finite labels. The argument of Theorem 7 is unchanged.
 
 **Why the construction changes at equality.** The [subcritical examples](PROOF.md) forced every subbasis to be cofinite. The [deletion theorem](ENDPOINT.md) rules that out under the lower bound of Theorem 7. Instead we force the retention of almost every member of one sequence. The main difficulty is to recover representations after deleting an early pin in an *arbitrary* subbasis, where even dense parts of $A$ may have been thinned out. We do this by translating a desired remainder in $h$ different ways. The arithmetic of the labels identifies a single type of failure, and the spacing of the pins handles it.
 
 ## 2. A finite complement on each axis
 
-Put $m=h-1\ge2$ and $K=\{0,\ldots,m+3\}$. We work on $m$ axes, numbered $0$ to $m-1$. On each axis $j$ take a group $C_j$ with one cyclic coordinate for every colour in $K$, with distinct prime moduli greater than $m+6$. Write $e_c$ for the unit vector at colour $c$ and $\rho_j=m e_0$. All groups and labels below are additive. All primes for different coordinates throughout the construction are distinct.
+Put $m=h-1\ge2$ and $K=\{0,\ldots,m+3\}$. We work on $m$ axes, numbered $0$ to $m-1$. On each axis $j$ take a group $C_j$ with one cyclic coordinate for every colour in $K$, with distinct prime moduli greater than $4m+10$. Write $e_c$ for the unit vector at colour $c$ and $\rho_j=m e_0$. All groups and labels below are additive. All primes for different coordinates throughout the construction are distinct.
 
 **Lemma 1.** We can choose $S_j\subset C_j$ with the following properties.
 
@@ -61,17 +61,17 @@ See [Palette.lean](RichBasis/Powers/Palette.lean).
 A label has a marker in
 
 $$
-M=\mathbb Z/(m+4)\mathbb Z\times\mathbb Z/(m+5)\mathbb Z
+M=\mathbb Z/(4m+8)\mathbb Z\times\mathbb Z/(4m+9)\mathbb Z
 $$
 
-and a coarse vector in $C_j$ and a phase vector in $P_j$ on each axis $j$. A key $u=(g,c)$ consists of a marker $g\in M$ and one colour $c_j\in K$ for each axis. Let $P_j$ have one cyclic coordinate, with a fresh prime modulus greater than $m+6$, for every pair $(u,l)$ of a key and an index $0\le l<h$. Write $b_{u,l}$ for the corresponding unit vector in a phase group and $b_u=\sum_l b_{u,l}$.
+and a coarse vector in $C_j$ and a phase vector in $P_j$ on each axis $j$. A key $u=(g,c)$ consists of a marker $g\in M$ and one colour $c_j\in K$ for each axis. Let $P_j$ have one cyclic coordinate, with a fresh prime modulus greater than $4m+10$, for every pair $(u,l)$ of a key and an index $0\le l<h$. Write $b_{u,l}$ for the corresponding unit vector in a phase group and $b_u=\sum_l b_{u,l}$.
 
 Call a label a **core** if its marker is zero and its coarse vectors lie in their respective $S_j$. Its phases are unrestricted. Write $R$ for the core with coarse vectors $\rho_j$ and all phases zero.
 
 We use three types of summand labels.
 
 * An **arm** on axis $j$ has zero marker, coarse vector $s\in S_j$ and arbitrary phase on axis $j$, and zero vectors on all other axes. Its distinguished label has $s=\rho_j$ and phase zero. Every core is a sum of one arm on each axis.
-* The **anchor** $H_u$ of key $u$ has marker $g$, coarse vectors $e_{c_j}$ and phase $b_u$ on every axis. The pin key $P$ has marker $(1,1)$ and every colour equal to 1. The padding key $O$ has marker $(0,0)$ and every colour equal to 0.
+* The **anchor** $H_u$ of key $u$ has marker $g$, coarse vectors $e_{c_j}$ and phase $b_u$ on every axis. The pin key $P$ has marker $(1,3)$ and every colour equal to 1. The padding key $O$ has marker $(0,0)$ and every colour equal to 0.
 * For each $u\ne P$ we use a packet of $h$ **band** labels $F_{u,l}$. At $l=0$ use marker $(g_1,0)$ and coarse vectors $e_{c_j}$. At $l=1$ use marker $(0,g_2)$, and for $l\ge2$ use zero marker. All $l\ne0$ use coarse vectors $e_0$. The phase on every axis is $b_{u,l}$.
 
 The packet therefore satisfies
