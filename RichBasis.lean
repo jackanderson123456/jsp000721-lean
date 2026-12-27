@@ -1,2 +1,3 @@
 import RichBasis.Problem
 import RichBasis.Endpoint
+import RichBasis.Linear.Theorem

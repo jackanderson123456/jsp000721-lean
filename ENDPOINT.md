@@ -18,7 +18,7 @@ $$
 \liminf_{n\to\infty}\frac{R_{\le h}(A,n)}{n^{h-2}}=0 .
 $$
 
-Together with Theorem 1 this is sharp for the cofinite property. Every prescribed smaller order of growth $o(n^{h-2})$ can be exceeded eventually by arbitrarily large constant factors, even counting only distinct-term sets. Theorem 2 guarantees an infinite deletion. It leaves open whether the hypothesis guarantees a **minimal** subbasis.
+Together with Theorem 1 this is sharp for the cofinite property. Every prescribed smaller order of growth $o(n^{h-2})$ can be exceeded eventually by arbitrarily large constant factors, even counting only distinct-term sets. Theorem 2 guarantees an infinite deletion. At order three [Theorem 4](LINEAR.md) gives an example satisfying this hypothesis with **no minimal subbasis**.
 
 We prove a simultaneous version. For $B\subseteq A$ call an original representation of $n$ **lost** if $B$ has no representation of $n$ of the same length. Let $L_h(A,B,n)$ count such representations among the multisets of at most $h$ terms. It is the disappearance of an entire length that matters here. The number of multisets that simply contain a deleted element can be much larger.
 
