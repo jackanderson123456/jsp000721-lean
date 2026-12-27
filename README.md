@@ -1,8 +1,12 @@
 # Many representations and unavoidable summands
 
-This repository contains a quantitative theorem about additive bases, the complete proofs of [the construction](PROOF.md) and [its sharpness for cofinite subbases](ENDPOINT.md) and a Lean 4 formalization. It covers the logarithmic question in [Erdős problem 870](https://www.erdosproblems.com/870), corresponding to [JSP-000721](https://github.com/TheJustinSunPrize/awards/blob/main/problems/catalog-0701-0800.md#JSP-000721).
+This repository gives sufficient conditions and counterexamples for minimal additive subbases, with complete proofs and Lean 4 formalizations. It covers the logarithmic question in [Erdős problem 870](https://www.erdosproblems.com/870), corresponding to [JSP-000721](https://github.com/TheJustinSunPrize/awards/blob/main/problems/catalog-0701-0800.md#JSP-000721).
 
-For every integer $h\ge3$ and every prescribed $f(n)=o(n^{h-2})$, there is an additive basis $A$ of positive integers whose subbases of order $h$ are **precisely its cofinite subsets**. For every such subset $B$ and every $c>0$, each sufficiently large $n$ has at least $c|f(n)|$ representations by **unordered sets of $h$ distinct elements** of $B$.
+**Sufficient growth for minimality.** [Theorem 5 and its proof](THRESHOLD.md) answer the [1987 sufficient-function question, p. 93](https://users.renyi.hu/~p_erdos/1987-25.pdf#page=7). Let $h\ge2$ and fix $c,\varepsilon>0$. Suppose every sufficiently large $n$ has at least $c n^{h-2+\varepsilon}$ unordered representations by **at most** $h$ elements of $A\subseteq\mathbb N_0$, allowing repetition. Then some $B\subseteq A\setminus\{0\}$ is **simultaneously minimal** for exactly $h$ and for at most $h$ terms. For each $a\in B$, arbitrarily large $z\in B$ give a sum $a+(h-1)z$ whose displayed representation is unique even among short sums. [An explicit family](THRESHOLD.md#9-why-the-sufficient-condition-has-examples) of least order $h$ meets the hypothesis for every $0<\varepsilon<1$.
+
+**What changes at the critical power?** For $h\ge3$ and a lower bound $c n^\alpha$, every positive $c$ suffices when $\alpha>h-2$. Below $h-2$ even arbitrarily large $c$ can fail. At order three the assertion that every $c>0$ suffices holds [exactly for $\alpha>1$](RichBasis/Threshold/Boundary.lean). The example at $\alpha=1$ uses a small constant. The borderline for larger constants at order three remains unsettled by these results.
+
+[Theorem 1](PROOF.md) gives the negative result. For every integer $h\ge3$ and every prescribed $f(n)=o(n^{h-2})$, there is an additive basis $A$ of positive integers whose subbases of order $h$ are **precisely its cofinite subsets**. For every such subset $B$ and every $c>0$, each sufficiently large $n$ has at least $c|f(n)|$ representations by **unordered sets of $h$ distinct elements** of $B$.
 
 Consequently, arbitrarily large constant multiples of $\log n$ cannot ensure a minimal subbasis. Even allowing repeated summands and fewer than $h$ of them in the definition of a subbasis does not help. The least order of the constructed set is $h$.
 
@@ -16,6 +20,10 @@ All names below are in the `RichBasis` namespace.
 
 | Result | Source |
 | --- | --- |
+| `power_sufficient`, `power_exact`, `power_anchors` | [Threshold/Theorem.lean](RichBasis/Threshold/Theorem.lean) |
+| `sufficient_function` with a non-vacuity witness | [Function.lean](RichBasis/Threshold/Function.lean), [Example.lean](RichBasis/Threshold/Example.lean) |
+| `above_power`, `below_power`, `third_power_iff` | [Boundary.lean](RichBasis/Threshold/Boundary.lean) |
+| Finite selection and the passage to a minimal basis | [Select.lean](RichBasis/Threshold/Select.lean), [Pass.lean](RichBasis/Threshold/Pass.lean), [Limit.lean](RichBasis/Threshold/Limit.lean) |
 | `linear_counterexample`, test upper bound and infinite omission | [Linear/Theorem.lean](RichBasis/Linear/Theorem.lean) |
 | `Linear.pin_criterion`, arbitrary subbases and deletions | [Minimal.lean](RichBasis/Linear/Minimal.lean), [Removal.lean](RichBasis/Linear/Removal.lean), [Forced.lean](RichBasis/Linear/Forced.lean) |
 | Linear lower bound for unordered triples | [TripleCount.lean](RichBasis/Linear/TripleCount.lean), [PairCount.lean](RichBasis/Linear/PairCount.lean), [Progression.lean](RichBasis/Linear/Progression.lean) |
@@ -48,4 +56,4 @@ lake env leanchecker --fresh --verbose Audit
 
 The original logarithmic question already had negative answers and Lean proofs. [Section 6 of the proof](PROOF.md#6-scope-and-earlier-work) discusses Turturean, Koch and Vengrovski. In particular, Koch obtained the cofinite characterization with polynomial counts. Here the lower bound can dominate every constant multiple of a prescribed $o(n^{h-2})$ function. Vengrovski's result concerns pairwise disjoint representations, a different statistic.
 
-The submitting repository owner is [jackanderson123456](https://github.com/jackanderson123456). The owner commissioned and authorized this work and its submission. OpenAI Codex carried out the literature search, devised the quantitative construction, converse and linear example using the background cited above, wrote the mathematical exposition and Lean sources, and ran the verification. This is an AI-generated contribution. No human coauthor, prior independent review or priority for the original problem is asserted. No third-party Lean proof files were imported or copied into this project.
+The submitting repository owner is [jackanderson123456](https://github.com/jackanderson123456). The owner commissioned and authorized this work and its submission. OpenAI Codex carried out the literature search, devised the quantitative construction, converse, linear example and sufficient-condition proof using the background cited above, wrote the mathematical exposition and Lean sources, and ran the verification. This is an AI-generated contribution. No human coauthor, prior independent review or priority for the original problem is asserted. No third-party Lean proof files were imported or copied into this project.
