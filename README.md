@@ -2,15 +2,21 @@
 
 This repository gives sufficient conditions and counterexamples for minimal additive subbases, with complete proofs and Lean 4 formalizations. It covers the logarithmic question in [Erdős problem 870](https://www.erdosproblems.com/870), corresponding to [JSP-000721](https://github.com/TheJustinSunPrize/awards/blob/main/problems/catalog-0701-0800.md#JSP-000721).
 
-**Sufficient growth for minimality.** [Theorem 5 and its proof](THRESHOLD.md) answer the [1987 sufficient-function question, p. 93](https://users.renyi.hu/~p_erdos/1987-25.pdf#page=7). Let $h\ge2$ and fix $c,\varepsilon>0$. Suppose every sufficiently large $n$ has at least $c n^{h-2+\varepsilon}$ unordered representations by **at most** $h$ elements of $A\subseteq\mathbb N_0$, allowing repetition. Then some $B\subseteq A\setminus\{0\}$ is **simultaneously minimal** for exactly $h$ and for at most $h$ terms. For each $a\in B$, arbitrarily large $z\in B$ give a sum $a+(h-1)z$ whose displayed representation is unique even among short sums. [An explicit family](THRESHOLD.md#9-why-the-sufficient-condition-has-examples) of least order $h$ meets the hypothesis for every $0<\varepsilon<1$.
+**The sharp power criterion.** For any fixed $h\ge3$ and real $\alpha$, when does a lower bound $c n^\alpha$ on the number of representations by at most $h$ terms guarantee a minimal subbasis **for every positive coefficient** $c$? [Theorem 7 and Corollary 8](POWERS.md) give the answer
 
-**What changes at the critical power?** For $h\ge3$ and a lower bound $c n^\alpha$, every positive $c$ suffices when $\alpha>h-2$. Below $h-2$ even arbitrarily large $c$ can fail. At order three the assertion that every $c>0$ suffices holds [exactly for $\alpha>1$](RichBasis/Threshold/Boundary.lean). The example at $\alpha=1$ uses a small constant. The borderline for larger constants at order three remains unsettled by these results.
+$$
+\alpha>h-2.
+$$
+
+At equality, for each order there is a positive coefficient and a basis of least order $h$ meeting the bound even with $h$ distinct summands, yet with no minimal subbasis. This holds for at most $h$ terms, exactly $h$ terms, and exactly $h$ distinct terms. The effect of increasing the coefficient at equality remains open here. The statement about all exponents uses the at-most convention with repetitions. See the [complete Lean statements](RichBasis/Powers/Theorem.lean).
+
+**Sufficient growth for minimality.** [Theorem 5 and its proof](THRESHOLD.md) answer the [1987 sufficient-function question, p. 93](https://users.renyi.hu/~p_erdos/1987-25.pdf#page=7). Let $h\ge2$ and fix $c,\varepsilon>0$. Suppose every sufficiently large $n$ has at least $c n^{h-2+\varepsilon}$ unordered representations by **at most** $h$ elements of $A\subseteq\mathbb N_0$, allowing repetition. Then some $B\subseteq A\setminus\{0\}$ is **simultaneously minimal** for exactly $h$ and for at most $h$ terms. For each $a\in B$, arbitrarily large $z\in B$ give a sum $a+(h-1)z$ whose displayed representation is unique even among short sums. [An explicit family](THRESHOLD.md#9-why-the-sufficient-condition-has-examples) of least order $h$ meets the hypothesis for every $0<\varepsilon<1$.
 
 [Theorem 1](PROOF.md) gives the negative result. For every integer $h\ge3$ and every prescribed $f(n)=o(n^{h-2})$, there is an additive basis $A$ of positive integers whose subbases of order $h$ are **precisely its cofinite subsets**. For every such subset $B$ and every $c>0$, each sufficiently large $n$ has at least $c|f(n)|$ representations by **unordered sets of $h$ distinct elements** of $B$.
 
 Consequently, arbitrarily large constant multiples of $\log n$ cannot ensure a minimal subbasis. Even allowing repeated summands and fewer than $h$ of them in the definition of a subbasis does not help. The least order of the constructed set is $h$.
 
-**The power $h-2$ is sharp for the cofinite conclusion.** Suppose the number of representations by at most $h$ summands, even allowing repetitions, is at least a fixed positive multiple of $n^{h-2}$ for every sufficiently large $n$. There is then a subbasis omitting infinitely many elements. The [simultaneous deletion theorem](ENDPOINT.md#1-a-converse-at-the-critical-scale) gives a finite estimate valid for all orders and targets. A fixed positive multiple at order three can still fail to guarantee a minimal subbasis.
+**The power $h-2$ is sharp for the cofinite conclusion.** Suppose the number of representations by at most $h$ summands, even allowing repetitions, is at least a fixed positive multiple of $n^{h-2}$ for every sufficiently large $n$. There is then a subbasis omitting infinitely many elements. The [simultaneous deletion theorem](ENDPOINT.md#1-a-converse-at-the-critical-scale) gives a finite estimate valid for all orders and targets. Theorem 7 shows why this deletion result alone does not imply the existence of a minimal subbasis.
 
 **Supplement on order three.** [Theorem 4](LINEAR.md) gives a different example. Every sufficiently large $n$ has at least $n/1\,600\,000\,000\,000$ unordered representations by three distinct elements. Every subbasis of order three contains all but finitely many members of a prescribed sequence, yet it can discard any finite selection of them. Thus there is no minimal subbasis either for at most three terms or for exactly three terms, allowing repetition. All representations of certain test integers share a term. This is a result about the total count.
 
@@ -20,6 +26,10 @@ All names below are in the `RichBasis` namespace.
 
 | Result | Source |
 | --- | --- |
+| `power_iff`, `critical_counterexample` | [Powers/Theorem.lean](RichBasis/Powers/Theorem.lean) |
+| The three pin deletion criteria and least order | [Pruning.lean](RichBasis/Powers/Pruning.lean), [Repair.lean](RichBasis/Powers/Repair.lean) |
+| Critical lower and upper counts | [CountAll.lean](RichBasis/Powers/CountAll.lean), [TestCount.lean](RichBasis/Powers/TestCount.lean) |
+| Construction and forced translations | [Integers.lean](RichBasis/Powers/Integers.lean), [Recover.lean](RichBasis/Powers/Recover.lean), [Pins.lean](RichBasis/Powers/Pins.lean) |
 | `power_sufficient`, `power_exact`, `power_anchors` | [Threshold/Theorem.lean](RichBasis/Threshold/Theorem.lean) |
 | `sufficient_function` with a non-vacuity witness | [Function.lean](RichBasis/Threshold/Function.lean), [Example.lean](RichBasis/Threshold/Example.lean) |
 | `above_power`, `below_power`, `third_power_iff` | [Boundary.lean](RichBasis/Threshold/Boundary.lean) |
@@ -39,6 +49,8 @@ All names below are in the `RichBasis` namespace.
 | Coverage below, around and above a test integer | [Bands.lean](RichBasis/Bands.lean), [Central.lean](RichBasis/Central.lean), [Coverage.lean](RichBasis/Coverage.lean) |
 | The scales and the well-founded infinite construction | [Scale.lean](RichBasis/Scale.lean), [Schedule.lean](RichBasis/Schedule.lean) |
 
+The proof files are arranged in chronological order. The general endpoint theorem in [POWERS.md](POWERS.md) extends the earlier discussion of powers in [THRESHOLD.md](THRESHOLD.md).
+
 ## Reproduce
 
 Use the commit under review. The toolchain is Lean 4.31.0 and the exact mathlib revision is `fabf563a7c95a166b8d7b6efca11c8b4dc9d911f`. The manifest pins all dependencies. With Elan and Git available, run the following in the checkout.
@@ -56,4 +68,4 @@ lake env leanchecker --fresh --verbose Audit
 
 The original logarithmic question already had negative answers and Lean proofs. [Section 6 of the proof](PROOF.md#6-scope-and-earlier-work) discusses Turturean, Koch and Vengrovski. In particular, Koch obtained the cofinite characterization with polynomial counts. Here the lower bound can dominate every constant multiple of a prescribed $o(n^{h-2})$ function. Vengrovski's result concerns pairwise disjoint representations, a different statistic.
 
-The submitting repository owner is [jackanderson123456](https://github.com/jackanderson123456). The owner commissioned and authorized this work and its submission. OpenAI Codex carried out the literature search, devised the quantitative construction, converse, linear example and sufficient-condition proof using the background cited above, wrote the mathematical exposition and Lean sources, and ran the verification. This is an AI-generated contribution. No human coauthor, prior independent review or priority for the original problem is asserted. No third-party Lean proof files were imported or copied into this project.
+The submitting repository owner is [jackanderson123456](https://github.com/jackanderson123456). The owner commissioned and authorized this work and its submission. OpenAI Codex carried out the literature search, devised the quantitative construction, converse, linear example, sufficient-condition proof and critical counterexamples at all orders using the background cited above, wrote the mathematical exposition and Lean sources, and ran the verification. This is an AI-generated contribution. No human coauthor, prior independent review or priority for the original problem is asserted. No third-party Lean proof files were imported or copied into this project.
